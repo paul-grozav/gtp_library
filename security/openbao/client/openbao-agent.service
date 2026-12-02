@@ -4,7 +4,9 @@
 # Place in /etc/systemd/system/openbao-agent.service
 # sudo systemctl daemon-reload &&
 # sudo systemctl enable --now openbao-agent &&
-# journalctl -u openbao-agent
+# journalctl -u openbao-agent &&
+# chown openbao:openbao /etc/openbao-agent.* &&
+# chmod a-rwx,u+r /etc/openbao-agent.*
 # ============================================================================ #
 [Unit]
 Description="Openbao - A tool for managing secrets"

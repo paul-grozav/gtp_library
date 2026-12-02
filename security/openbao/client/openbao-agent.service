@@ -2,6 +2,8 @@
 # Author: Tancredi-Paul Grozav <paul@grozav.info>
 # ============================================================================ #
 # Place in /etc/systemd/system/openbao-agent.service
+# mkdir -p /etc/openbao/agent &&
+# chmod a-rwx,a+x /etc/openbao/agent/config.hcl &&
 # sudo systemctl daemon-reload &&
 # sudo systemctl enable --now openbao-agent &&
 # journalctl -u openbao-agent &&

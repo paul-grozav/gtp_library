@@ -5,8 +5,12 @@
 # sudo systemctl daemon-reload &&
 # sudo systemctl enable --now openbao-agent &&
 # journalctl -u openbao-agent &&
-# chown openbao:openbao /etc/openbao-agent.* &&
-# chmod a-rwx,u+r /etc/openbao-agent.*
+# chown openbao:openbao /etc/openbao/agent/* &&
+# chmod a-rwx,u+r /etc/openbao/agent.* &&
+# mkdir /run/openbao-secrets &&
+# chown openbao:openbao /run/openbao-secrets &&
+# chmod a-rwx,a+rx,u+w /run/openbao-secrets &&
+# mkdir /etc/openbao-agent-templates &&
 # ============================================================================ #
 [Unit]
 Description="Openbao - A tool for managing secrets"

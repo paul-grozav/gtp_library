@@ -27,4 +27,14 @@ template {
   destination = "/openbao/secrets/config.xml"
   perms = 0400
 }
+
+# Listen for TCP requests
+api_proxy {
+  use_auto_auth_token = "force"
+}
+
+listener "tcp" {
+  address     = "127.0.0.1:8100"
+  tls_disable = 1
+}
 # ============================================================================ #

@@ -25,6 +25,12 @@ true
 # path "secret/data/mariadb/auth/creds/my-injector" {
 #   capabilities = ["read"]
 # }
+# path "database/creds/my-role" {
+#   capabilities = ["read"]
+# }
+# path "sys/leases/revoke" {
+#   capabilities = ["update"]
+# }
 # EOF
 #
 # bao secrets enable -path=secret kv-v2
@@ -49,8 +55,10 @@ true
 #   revocation_statements="
 #     drop user if exists '{{name}}'@'%';
 #   " \
-#   default_ttl="60s" \
-#   max_ttl="1h"
+#   ` # Recommended default of 30s ` \
+#   default_ttl="30s" \
+#   ` # Cumulative cap ttl, if the client renews the secret ` \
+#   max_ttl="5m"
 # bao read database/creds/my-role # Will generate a new user and pass
 # List generated credentials for that role
 # bao list sys/leases/lookup/database/creds/my-role

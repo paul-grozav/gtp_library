@@ -2,17 +2,27 @@
 # Author: Tancredi-Paul Grozav <paul@grozav.info>
 # ============================================================================ #
 # Place in /etc/systemd/system/openbao-agent.service
-# mkdir -p /etc/openbao/agent &&
-# chmod a-rwx,a+x /etc/openbao/agent/config.hcl &&
+# mkdir -p /etc/openbao/agent/{creds,templates} &&
+# chmod a-rwx,a+x /etc/openbao &&
+# chmod a-rwx,a+x /etc/openbao/agent &&
+# chmod a-rwx,u+r /etc/openbao/agent/config.hcl &&
+# chmod a-rwx,u+x /etc/openbao/agent/creds &&
+# chown root:root -R /etc/openbao/agent/creds &&
+# chown root:root /etc/openbao/agent/* &&
+# chown root:root -R /etc/openbao/agent/templates &&
+# chmod a-rwx,u+r /etc/openbao/agent/templates/* &&
+# mkdir -p /run/openbao-secrets &&
+# chown root:root /run/openbao-secrets &&
+# chmod a-rwx,a+rx,u+w /run/openbao-secrets &&
+# true &&
 # sudo systemctl daemon-reload &&
 # sudo systemctl enable --now openbao-agent &&
 # journalctl -u openbao-agent &&
-# chown openbao:openbao /etc/openbao/agent/* &&
-# chmod a-rwx,u+r /etc/openbao/agent.* &&
-# mkdir /run/openbao-secrets &&
-# chown openbao:openbao /run/openbao-secrets &&
-# chmod a-rwx,a+rx,u+w /run/openbao-secrets &&
-# mkdir /etc/openbao-agent-templates &&
+# true
+# ============================================================================ #
+# This runs as root, as it needs to generate secret files for multiple users. It
+# will place these secrets in the user's home folder, where only it can see and
+# read it.
 # ============================================================================ #
 [Unit]
 Description="Openbao - A tool for managing secrets"
@@ -21,8 +31,8 @@ Requires=network-online.target
 After=network-online.target
 
 [Service]
-User=openbao
-Group=openbao
+User=root
+Group=root
 ProtectSystem=full
 ProtectHome=read-only
 PrivateTmp=yes

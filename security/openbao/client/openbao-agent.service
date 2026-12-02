@@ -27,7 +27,7 @@ PrivateTmp=yes
 PrivateDevices=yes
 CapabilityBoundingSet=CAP_SYSLOG
 NoNewPrivileges=yes
-ExecStart=/usr/bin/bao agent -config=/etc/openbao-agent.hcl
+ExecStart=/usr/bin/bao agent -config=/etc/openbao/agent/config.hcl
 ExecReload=/bin/kill --signal HUP $MAINPID
 KillMode=process
 KillSignal=SIGINT
